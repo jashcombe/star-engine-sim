@@ -1,0 +1,26 @@
+"""Gear trains for the Star Engine model.
+
+Everything turns from one input, the year gear, at one revolution per
+tropical year. Each train is a product of tooth ratios, so every pointer
+turns at an exact fraction of that one crank. That is how the Antikythera
+mechanism does it, and how I think this one did.
+"""
+
+from fractions import Fraction
+
+
+def train(*pairs):
+    """Revolutions of the last gear per revolution of the first, for a
+    chain of (driver, driven) tooth counts."""
+    r = Fraction(1)
+    for driver, driven in pairs:
+        r *= Fraction(driver, driven)
+    return r
+
+
+# The input: one turn a year.
+SUN = Fraction(1)
+
+# The moon: 254 sidereal months in 19 years. Same teeth as Antikythera
+# (b2 64, c1 38, c2 48, d1 24, d2 127, e2 32).
+MOON = train((64, 38), (48, 24), (127, 32))
