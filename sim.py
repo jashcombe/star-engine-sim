@@ -62,6 +62,9 @@ def run(date, ring=None):
     print(f"  sun      {sun:6.1f}  {sign_of(sun)}")
     phase = (moon - sun) % 360.0
     print(f"  moon     {moon:6.1f}  {sign_of(moon)}, day {phase / 360 * 29.53:4.1f} of the month")
+    s_turns = float(gears.SAROS) * years
+    print(f"  saros    month {int(s_turns / gears.SAROS_TURNS * gears.SAROS_MONTHS % gears.SAROS_MONTHS) + 1}"
+          f" of {gears.SAROS_MONTHS} (turn {int(s_turns % gears.SAROS_TURNS) + 1} of {gears.SAROS_TURNS})")
 
 
 def main():

@@ -24,3 +24,8 @@ SUN = Fraction(1)
 # The moon: 254 sidereal months in 19 years. Same teeth as Antikythera
 # (b2 64, c1 38, c2 48, d1 24, d2 127, e2 32).
 MOON = train((64, 38), (48, 24), (127, 32))
+
+# Saros: 223 lunar months on a four-turn spiral.
+SAROS = train((64, 38), (53, 96), (27, 223), (188, 53), (30, 54))
+SAROS_TURNS = 4
+SAROS_MONTHS = 223
