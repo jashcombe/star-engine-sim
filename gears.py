@@ -29,3 +29,8 @@ MOON = train((64, 38), (48, 24), (127, 32))
 SAROS = train((64, 38), (53, 96), (27, 223), (188, 53), (30, 54))
 SAROS_TURNS = 4
 SAROS_MONTHS = 223
+
+# Metonic: 235 lunar months in 19 years, on a five-turn spiral.
+METONIC = train((64, 38), (53, 96), (15, 53))
+METONIC_TURNS = 5
+METONIC_MONTHS = 235
