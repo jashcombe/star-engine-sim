@@ -16,6 +16,11 @@ YEAR_DAYS = 365.2422
 START = {
     "sun": 280.460,
     "moon": 218.316,
+    "mercury": 252.251,
+    "venus": 181.980,
+    "mars": 355.433,
+    "jupiter": 34.351,
+    "saturn": 50.077,
 }
 
 SIGNS = ["Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo", "Libra",
@@ -69,6 +74,9 @@ def run(date, ring=None):
     s_turns = float(gears.SAROS) * years
     print(f"  saros    month {int(s_turns / gears.SAROS_TURNS * gears.SAROS_MONTHS % gears.SAROS_MONTHS) + 1}"
           f" of {gears.SAROS_MONTHS} (turn {int(s_turns % gears.SAROS_TURNS) + 1} of {gears.SAROS_TURNS})")
+    for name in ("mercury", "venus", "mars", "jupiter", "saturn"):
+        a = pointer(name, getattr(gears, name.upper()), years)
+        print(f"  {name:8} {a:6.1f}  {sign_of(a)}")
 
 
 def main():

@@ -34,3 +34,11 @@ SAROS_MONTHS = 223
 METONIC = train((64, 38), (53, 96), (15, 53))
 METONIC_TURNS = 5
 METONIC_MONTHS = 235
+
+# The planets, from the Babylonian period relations (revolutions in so
+# many years). Mean motions only: no anomaly, no retrograde.
+MERCURY = train((191, 46))  # 191 in 46 years
+VENUS = train((52, 32))  # 13 in 8 years
+MARS = train((42, 79))  # 42 in 79 years
+JUPITER = train((21, 83), (20, 60))  # 7 in 83 years
+SATURN = train((24, 59), (10, 120))  # 2 in 59 years
